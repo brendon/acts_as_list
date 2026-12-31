@@ -130,10 +130,10 @@ module ActiveRecord
         end
 
         # Removes the item from the list.
-        def remove_from_list
+        def remove_from_list(raise_exception_if_save_fails=false)
           if in_list?
             decrement_positions_on_lower_items
-            set_list_position(nil)
+            set_list_position(nil, raise_exception_if_save_fails)
           end
         end
 
