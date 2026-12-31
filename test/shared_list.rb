@@ -224,6 +224,20 @@ module Shared
       assert_equal 3,   @mixin.where(@id => 4).first.pos
     end
 
+    def test_remove_from_list_can_raise_when_save_fails
+      item = @mixinError.where(@id => 2).first
+      item.state = nil
+
+      assert_raises(ActiveRecord::RecordInvalid) { item.remove_from_list(true) }
+    end
+
+    def test_remove_from_list_returns_false_when_save_fails_by_default
+      item = @mixinError.where(@id => 2).first
+      item.state = nil
+
+      assert_equal false, item.remove_from_list
+    end
+
     def test_remove_before_destroy_does_not_shift_lower_items_twice
       assert_equal [1, 2, 3, 4], @mixin.where(parent_id: 5).order('pos').map(&@id)
 
